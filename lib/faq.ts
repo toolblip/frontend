@@ -532,6 +532,8 @@ const OVERRIDES: Record<string, FAQ[]> = {
     { q: "What changes between Format and Minify?", a: "Format (beautify) adds two or four spaces of indentation. Minify removes insignificant whitespace, keeping spaces inside strings." },
     { q: "What limits apply?", a: "Input is limited to 100,000 characters, 10,000 values and 64 nesting levels. Unsafe integers are rejected; quote large identifiers to preserve their digits." },
     { q: "Does my JSON leave the browser?", a: "No. Formatting and minifying run locally. For a collapsible tree after you fix the JSON, use JSON Tree View." },
+    { q: "Is this a JSON validator too?", a: "It checks syntax. The text is parsed with the browser's JSON parser: valid JSON is formatted or minified, and invalid JSON shows the parser's error message instead. It does not check a JSON Schema; for a dedicated syntax check, use JSON Validator." },
+    { q: "Can I use it with VS Code or Notepad++?", a: "This is a web page, not an editor extension. Paste your JSON, format it, and copy the result back. VS Code can also format JSON with its built-in Format Document command, and Notepad++ needs a JSON plugin." },
   ],
   'word-counter': [
     { q: "How are words counted?", a: "Words are separated by whitespace. Sentence counts use punctuation heuristics; results can differ from a language-aware editor." },
@@ -592,6 +594,8 @@ const OVERRIDES: Record<string, FAQ[]> = {
     { q: "Does decoding turn plus into a space?", a: "No. A plus sign stays a plus sign. Spaces encode as %20." },
     { q: "What happens with invalid input?", a: "Malformed percent escapes and invalid UTF-8 sequences produce an error. Input is limited to 100,000 characters." },
     { q: "When should I use Base64 instead?", a: "Use URL Encode for query and path component values. Use Base64 Encode/Decode for binary-safe text transport, and JWT Decoder for compact tokens." },
+    { q: "How do I URL encode an ampersand or a forward slash?", a: "Paste the text in Encode mode. An ampersand becomes %26 and a forward slash becomes %2F, so they are no longer read as a separator or a path divider. Other reserved characters are escaped too: ? is %3F, = is %3D, # is %23, : is %3A, @ is %40 and + is %2B." },
+    { q: "Which characters are left as they are?", a: "Letters, digits and - _ . ! ~ * ' ( ) are not changed. Everything else, including spaces and non-English letters, is converted to percent-encoded UTF-8 bytes, so a space becomes %20 and é becomes %C3%A9." },
   ],
   'uuid-generator': [
     { q: "Which UUID version is generated?", a: "Version 4 only, using browser randomness. You can change letter case and remove hyphens." },
@@ -1994,6 +1998,10 @@ const OVERRIDES: Record<string, FAQ[]> = {
   'readability-score': [
     { q: "Which formulas are available?", a: "Flesch Reading Ease, Flesch-Kincaid Grade and SMOG. ARI and Coleman-Liau are not implemented." },
     { q: "How precise are the results?", a: "Word, sentence and syllable counts are estimates. Scores describe text patterns and do not measure comprehension for a particular reader." },
+    { q: "What is a good readability score?", a: "For Flesch Reading Ease, higher is easier: 90 and above is Very Easy, 80 to 89 Easy, 70 to 79 Fairly Easy, 60 to 69 Standard, 50 to 59 Fairly Difficult, 30 to 49 Difficult and below 30 Very Difficult. Scores are limited to 0 to 100. Plain-language writing for a general audience usually aims for 60 or more." },
+    { q: "How do I read the grade level scores?", a: "Flesch-Kincaid Grade and SMOG are shown as a US school grade, with a label: up to 5 Elementary, 6 to 8 Middle School, 9 to 12 High School, 13 to 16 College and above 16 Graduate. A lower number means easier text." },
+    { q: "Why do the three scores disagree?", a: "Flesch Reading Ease and Flesch-Kincaid use average sentence length and syllables per word. SMOG counts words of three or more syllables, so it can read higher on technical text and is unstable on very short samples. Use a few full paragraphs." },
+    { q: "Does my text leave the browser?", a: "No. The scores are calculated in your browser while you type, with no upload." },
   ],
   'reading-time-calculator': [
     { q: "Can I change the reading speed?", a: "The default is 200 words per minute. The slider runs from 100 to 500 in steps of 10." },
