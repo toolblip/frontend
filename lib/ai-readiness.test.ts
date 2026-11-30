@@ -247,6 +247,7 @@ describe('tool meta descriptions', () => {
       { slug: 'xml-sitemap-generator', titlePart: 'XML Sitemap Generator' },
       { slug: 'color-palette-generator', titlePart: 'Color Palette Generator' },
       { slug: 'remove-duplicate-lines', titlePart: 'Remove Duplicate Lines Online' },
+      { slug: 'readability-score', titlePart: 'Readability Score Calculator' },
     ];
     for (const { slug, titlePart } of cases) {
       const metadata = buildToolMetadata(getToolBySlug(slug)!);
