@@ -84,6 +84,8 @@ const SEO_TITLE_OVERRIDES: Record<string, string> = {
   // Keyword batch 2 (Google autocomplete + Ahrefs free Keyword Generator, 2026-11-25).
   'color-palette-generator': 'Color Palette Generator - Free, From One Color',
   'remove-duplicate-lines': 'Remove Duplicate Lines Online - Free Line Deduper',
+  // Keyword batch 3 (Google autocomplete, 2026-11-30).
+  'readability-score': 'Readability Score Calculator - Flesch-Kincaid & SMOG',
 };
 
 function documentTitle(tool: Tool): string {
