@@ -74,7 +74,7 @@ const SEO_TITLE_OVERRIDES: Record<string, string> = {
   'favicon-generator': 'Favicon Generator - Free PNG, ICO & SVG',
   'image-aspect-ratio-calculator': 'Aspect Ratio Calculator - Free From Image Size',
   'color-format-converter': 'RGB to Hex - Free Converter & Hex to RGB',
-  'sql-prettifier': 'SQL Formatter - Free Indent & Uppercase Keywords',
+  'sql-formatter': 'SQL Formatter - Free Indent & Uppercase Keywords',
   'contrast-checker': 'Contrast Checker - Free WCAG AA & AAA Test',
   'http-status-checker': 'HTTP Status Code Checker - Free From Your Browser',
   // Keyword batch 1 (Google autocomplete + Ahrefs free Keyword Generator, 2026-11-18).

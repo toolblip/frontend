@@ -411,12 +411,6 @@ const OVERRIDES: Record<string, FAQ[]> = {
   'ssh-key-generator': [
     { q: "What does this tool support?", a: "Generate RSA, ECDSA or Ed25519 key pairs using browser cryptography. The public key is an OpenSSH line; the private key is unencrypted PKCS8 PEM. Some SSH clients need a converted private-key format, particularly for Ed25519. Browser algorithm support varies." },
   ],
-  'sql-prettifier': [
-    { q: "Does it check that my SQL is valid?", a: "No. Formatting is lexical: it breaks lines at clause keywords and checks quote and parenthesis balance. It does not parse the grammar, so a wrong keyword order is not reported." },
-    { q: "What does Uppercase keywords change?", a: "It uppercases recognized SQL keywords such as select, from and where. Table names, identifiers and unknown words keep their case." },
-    { q: "Which dialects are supported?", a: "Standard SQL is the default. PostgreSQL mode reads E-string escapes and MySQL mode reads backslash escapes inside quoted strings. The dialect only changes how quotes are read." },
-    { q: "Does it change spacing around commas and operators?", a: "No. It keeps the spacing from your input, so a comma without a space stays that way and no space is added around =." },
-  ],
   'seo-title-analyzer': [
     { q: "What does this tool support?", a: "Review title text and Unicode character counts from pasted text, HTML or a URL that permits cross-origin requests. HTML inspection reports missing title markup. Counts are descriptive, not ranking scores or a guarantee that a title will fit every search result. Page scripts are not executed." },
   ],
@@ -2172,6 +2166,8 @@ const OVERRIDES: Record<string, FAQ[]> = {
     { q: "What does Uppercase keywords do?", a: "It uppercases recognized SQL keywords while preserving quoted text and comments. Turn it off to retain keyword casing." },
     { q: "Which indentation options are available?", a: "Choose 2 or 4 spaces for lexical SQL formatting." },
     { q: "Does the output validate SQL or provide highlighting?", a: "The current output is plain text. It checks quote and parenthesis balance, not SQL grammar or database-specific semantics." },
+    { q: "Which dialects are supported?", a: "Standard SQL is the default. PostgreSQL mode reads E-string escapes and MySQL mode reads backslash escapes inside quoted strings. The dialect only changes how quotes are read." },
+    { q: "Does it change spacing around commas and operators?", a: "No. It keeps the spacing from your input, so a comma without a space stays that way and no space is added around =." },
   ],
   'sticky-notes': [
     { q: 'Do my notes get saved if I close the tab?', a: "Yes, every note is saved to your browser's localStorage as soon as it changes, reopening the page restores the same notes with their text, color, and position intact." },

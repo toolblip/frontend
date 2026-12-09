@@ -239,7 +239,7 @@ describe('tool meta descriptions', () => {
       { slug: 'favicon-generator', titlePart: 'Favicon Generator' },
       { slug: 'image-aspect-ratio-calculator', titlePart: 'Aspect Ratio Calculator' },
       { slug: 'color-format-converter', titlePart: 'RGB to Hex' },
-      { slug: 'sql-prettifier', titlePart: 'SQL Formatter' },
+      { slug: 'sql-formatter', titlePart: 'SQL Formatter' },
       { slug: 'contrast-checker', titlePart: 'Contrast Checker' },
       { slug: 'http-status-checker', titlePart: 'HTTP Status Code Checker' },
       { slug: 'punctuation-fixer', titlePart: 'Punctuation Fixer' },

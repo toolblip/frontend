@@ -739,7 +739,6 @@ export const TOOL_INDEXING_DECISIONS: Readonly<Record<string, ToolIndexingDecisi
   'split-csv': { status: 'reviewed', reviewedAt: '2026-09-26', evidence: 'docs/gsc-candidate-review-2026-09-26.md#stage-1-public-pass-and-final-promotion' },
   'split-excel': { status: 'hold', reason: 'Prune 2026-10-14: no task examples in tool content.' },
   'sql-formatter': { status: 'reviewed', reviewedAt: '2026-10-14', evidence: 'docs/seo-index-prune-2026-10-14.md#keep: keyword row "sql formatter"; SqlFormatterClient; hand-written FAQ; 0 examples; shared description' },
-  'sql-prettifier': { status: 'reviewed', reviewedAt: '2026-10-14', evidence: 'docs/seo-index-prune-2026-10-14.md#keep: priority or keyword row; SqlPrettifierClient; hand-written FAQ; 0 examples; shared description' },
   'sql-to-json': { status: 'hold', reason: 'Prune 2026-10-14: no task examples in tool content.' },
   'square-crop': { status: 'hold', reason: 'Prune 2026-10-14: crop-to-square overlaps image-cropper (keyword row)' },
   'ssh-key-generator': { status: 'hold', reason: 'Prune 2026-10-14: no task examples in tool content.' },

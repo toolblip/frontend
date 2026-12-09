@@ -214,7 +214,6 @@ const SecurityHeadersGeneratorClient = dynamic(() => import('@/components/tools/
 const SemanticVersioningClient = dynamic(() => import('@/components/tools/SemanticVersioningClient'));
 const SemverCheckerClient = dynamic(() => import('@/components/tools/SemverCheckerClient'));
 const SlugGeneratorClient = dynamic(() => import('@/components/tools/SlugGeneratorClient'));
-const SqlPrettifierClient = dynamic(() => import('@/components/tools/SqlPrettifierClient'));
 const StickyNotesClient = dynamic(() => import('@/components/tools/StickyNotesClient'));
 const SvgCleanerClient = dynamic(() => import('@/components/tools/SvgCleanerClient'));
 const SyllableCounterClient = dynamic(() => import('@/components/tools/SyllableCounterClient'));
@@ -856,8 +855,6 @@ export function ToolUI({ tool }: { tool: Tool }) {
       return <SemverCheckerClient />;
     case 'slug-generator':
       return <SlugGeneratorClient />;
-    case 'sql-prettifier':
-      return <SqlPrettifierClient />;
     case 'sticky-notes':
       return <StickyNotesClient />;
     case 'svg-cleaner':

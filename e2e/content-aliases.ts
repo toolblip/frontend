@@ -2,6 +2,7 @@ export const consolidatedAliases: Record<string, string> = {
   "markdown-table-from-json": "json-to-markdown-table",
   "image-to-base64": "base64-image-converter",
   "text-sorter": "text-line-sorter",
+  "sql-prettifier": "sql-formatter",
   "smart-text-sorter": "text-line-sorter",
   "serp-simulator": "serp-preview",
   "serp-snippet-preview": "serp-preview",
