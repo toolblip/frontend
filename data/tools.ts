@@ -42,6 +42,7 @@ const TOOL_SLUG_ALIASES: Record<string, string> = {
   'unlock-pdf': 'pdf-password-remover',
   'jwt-tester': 'jwt-token-tester',
   'word-combinations': 'word-combinations-generator',
+  'sql-prettifier': 'sql-formatter',
 
   // Confirmed same-intent pages; keep incoming links, publish only the canonical row.
   'text-case-converter': 'case-converter',
@@ -880,7 +881,6 @@ export const tools: Tool[] = [
   { name: 'Sass to CSS', slug: 'sass-to-css', description: "Compile SCSS or indented Sass to CSS in a browser worker.", emoji: '🎨', category: 'CSS', tags: ['sass', 'scss', 'sass to css', 'scss to css', 'sass compiler', 'scss compiler', 'sass converter', 'scss converter', 'convert sass to css', 'convert scss to css', 'sass to css online', 'scss to css online'] },
   { name: 'CSS Gradient Generator', slug: 'css-gradient-generator', description: 'Free online CSS gradient generator. Create linear, radial, and conic gradients with live preview, color stops, angle control, and preset library. Copy CSS instantly.', emoji: '🌈', category: 'CSS' },
   { name: 'XML Formatter', slug: 'xml-formatter', description: "Format or minify well-formed XML without DTD or XSD validation.", emoji: '📋', category: 'Developer' },
-  { name: 'SQL Prettifier', slug: 'sql-prettifier', description: "SQL prettifier: format SQL with 2 or 4 space indentation and optional uppercase keywords; check quote and parenthesis balance. Not a grammar validator.", emoji: '🗄️', category: 'Developer' },
   { name: 'JavaScript Minifier', slug: 'js-minifier', description: "JavaScript minifier using esbuild in your browser. Shows input and output bytes, keeps legal comments, reports syntax errors. Limit: 100,000 characters.", emoji: '⚡', category: 'Developer' },
   { name: 'Color Mixer', slug: 'color-mixer', description: 'Mix two or more colors to create new palettes with adjustable blend modes.', emoji: '🎨', category: 'Color' },
   { name: 'Gradient Generator', slug: 'gradient-generator', description: "Build a linear or radial CSS gradient from ordered color stops and an angle.", emoji: '🌈', category: 'Color' },

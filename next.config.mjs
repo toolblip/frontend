@@ -67,6 +67,7 @@ const nextConfig = {
       { source: '/tools/image-to-base64', destination: '/tools/images/base64-image-converter', permanent: true },
       { source: '/tools/images/image-to-base64', destination: '/tools/images/base64-image-converter', permanent: true },
       { source: '/tools/text-sorter', destination: '/tools/text-line-sorter', permanent: true },
+      { source: '/tools/sql-prettifier', destination: '/tools/sql-formatter', permanent: true },
       { source: '/tools/smart-text-sorter', destination: '/tools/text-line-sorter', permanent: true },
       { source: '/tools/serp-simulator', destination: '/tools/serp-preview', permanent: true },
       { source: '/tools/serp-snippet-preview', destination: '/tools/serp-preview', permanent: true },

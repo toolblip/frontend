@@ -91,6 +91,7 @@ const destinations = [
   ['random-number-generator', 'RandomNumberGeneratorClient'],
   ['roman-numeral-converter', 'RomanNumeralConverterClient'],
   ['svg-to-png', 'MediaConversionImageClient'],
+  ['sql-formatter', 'SqlFormatterClient'],
   ['text-to-speech', 'TextToSpeechClient'],
   ['time-zone-converter', 'TimeZoneConverterClient'],
   ['tip-calculator', 'TipCalculatorClient'],
