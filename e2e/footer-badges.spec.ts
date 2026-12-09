@@ -6,6 +6,7 @@ const codeHypeHref = 'https://codehype.ai/product/toolblip?utm_source=codehype_b
 const saasGrowHref = 'https://saasgrow.app/saas/toolblip/badge';
 const huzzlerHref = 'https://huzzler.so/products/UI7339a8da/toolblip?utm_source=huzzler_product_website&utm_medium=badge&utm_campaign=free_listing';
 const aiToolTrekHref = 'https://aitooltrek.com';
+const shipOrSleepHref = 'https://shiporsleep.com/';
 
 for (const mobile of [false, true]) {
   test(`footer survives remote outages and exposes every listing on ${mobile ? 'mobile' : 'desktop'}`, async ({ browser, baseURL }, testInfo) => {
@@ -36,7 +37,7 @@ for (const mobile of [false, true]) {
     const before = await track.evaluate(el => getComputedStyle(el).transform);
     await expect.poll(() => track.evaluate(el => getComputedStyle(el).transform)).not.toBe(before);
     await expect(page.locator(`${group} a`)).toHaveCount(listings.length);
-    await expect(page.locator(`${group} img`)).toHaveCount(200);
+    await expect(page.locator(`${group} img`)).toHaveCount(201);
     const codeHypeLink = page.locator(`${group} a[href="${codeHypeHref}"]`);
     await expect(codeHypeLink).toHaveCount(1);
     const codeHypeImage = codeHypeLink.locator('img');
@@ -59,6 +60,15 @@ for (const mobile of [false, true]) {
     const aiToolTrekLink = page.locator(`${group} a[href="${aiToolTrekHref}"]`);
     await expect(aiToolTrekLink).toHaveCount(1);
     await expect(aiToolTrekLink).toHaveText('AI Tool Trek');
+    const shipOrSleepLink = page.locator(`${group} a[href="${shipOrSleepHref}"]`);
+    await expect(shipOrSleepLink).toHaveCount(1);
+    await expect(shipOrSleepLink).toHaveAttribute('target', '_blank');
+    await expect(shipOrSleepLink).toHaveAttribute('rel', 'noopener');
+    const shipOrSleepImage = shipOrSleepLink.locator('img');
+    await expect(shipOrSleepImage).toHaveAttribute('src', 'https://shiporsleep.com/badges/listed-on-shiporsleep.svg');
+    await expect(shipOrSleepImage).toHaveAttribute('alt', 'Listed on ShipOrSleep');
+    await expect(shipOrSleepImage).toHaveAttribute('width', '190');
+    await expect(shipOrSleepImage).toHaveAttribute('height', '56');
     await expect(page.locator(`${group} a[href="https://www.deepbluedirectory.com/"]`)).toHaveText('Deep Blue Directory.com');
     await expect(page.locator(`${group} a[href="https://www.ecobluedirectory.com/"]`)).toHaveText('Eco Blue Directory.com');
     await expect(page.locator(`${group} a[href="https://www.alive2directory.com/"]`)).toHaveText('Alive 2 Directory.com');
@@ -151,7 +161,7 @@ for (const mobile of [false, true]) {
         else await expect(image).toBeHidden();
         await expect(link).not.toHaveText('');
         const href = await link.getAttribute('href');
-        const expectedLoading = [codeHypeHref, saasGrowHref, huzzlerHref, 'https://startupfa.me/s/toolblip?utm_source=toolblip.com'].includes(href ?? '') ? 'eager' : 'lazy';
+        const expectedLoading = [codeHypeHref, saasGrowHref, huzzlerHref, 'https://startupfa.me/s/toolblip?utm_source=toolblip.com', shipOrSleepHref].includes(href ?? '') ? 'eager' : 'lazy';
         await expect(image).toHaveAttribute('loading', expectedLoading);
       } else {
         await expect(link).not.toBeEmpty();

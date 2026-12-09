@@ -1291,5 +1291,10 @@
   {
     "href": "https://101aitools.com",
     "target": "_blank"
+  },
+  {
+    "href": "https://shiporsleep.com/",
+    "target": "_blank",
+    "rel": "noopener"
   }
 ]
