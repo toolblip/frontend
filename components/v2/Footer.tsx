@@ -188,9 +188,6 @@ function DirectoryBadges() {
       <DirectoryBadgeLink href="https://www.stork.ai/" rel="nofollow" title="Stork Verified - stork.ai AI tools directory">
         <DirectoryBadgeImage src="https://www.stork.ai/badge/verified-dark.svg" alt="Stork Verified - stork.ai AI tools directory" width="216" height="44" fallback="Stork Verified - stork.ai AI tools directory" />
       </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://thesaasdir.com/product/toolblip?ref=badge" rel="dofollow">
-        <DirectoryBadgeImage src="https://thesaasdir.com/badge/toolblip.svg" alt="Featured on TheSaaSDir" width="182" height="46" fallback="Featured on TheSaaSDir" />
-      </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://letslaunch.today/product/toolblip" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://letslaunch.today/badge/toolblip.svg" alt="Toolblip on LetsLaunch" width="250" height="54" fallback="Toolblip on LetsLaunch" />
       </DirectoryBadgeLink>
@@ -262,9 +259,6 @@ function DirectoryBadges() {
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://www.thetoolpicker.com?ref=yourtool" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://img.shields.io/badge/Featured%20on-ToolPicker-2563eb?style=for-the-badge" alt="Featured on TheToolPicker" width="200" height="54" fallback="Featured on TheToolPicker" />
-      </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://thedevtoolsdir.com/product/toolblip?ref=badge" rel="dofollow">
-        <DirectoryBadgeImage src="https://thedevtoolsdir.com/badge/toolblip.svg" alt="Featured on TheDevToolsDir" width="182" height="46" fallback="Featured on TheDevToolsDir" />
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://easydofollow.dev/dev-tools/toolblip" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://easydofollow.dev/badge/easydofollow-badge-light.svg" alt="Featured on EasyDoFollow" width="188" height="56" fallback="Featured on EasyDoFollow" />
@@ -347,9 +341,6 @@ function DirectoryBadges() {
       <DirectoryBadgeLink href="https://doforai.tools" target="_blank">
         <DirectoryBadgeImage src="https://doforai.tools/badge/feature-badge-white.webp" alt="Featured on doforai.tools" width="172" height="54" fallback="doforai.tools" />
       </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://theaitoolsdir.com/product/toolblip?ref=badge" rel="dofollow">
-        <DirectoryBadgeImage src="https://theaitoolsdir.com/badge/toolblip.svg" alt="Featured on TheAIToolsDir" width="182" height="46" fallback="TheAIToolsDir" />
-      </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://elf08.com/" target="_blank" rel="noopener">
         <span className="tb-v2-directory-text">The Elf Directory</span>
       </DirectoryBadgeLink>
@@ -419,9 +410,6 @@ function DirectoryBadges() {
       <DirectoryBadgeLink href="https://listmaro.com/" target="_blank" rel="noopener">
         <span className="tb-v2-directory-text">Featured on Listmaro</span>
       </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://saaslineup.com/product/toolblip?ref=badge" rel="dofollow">
-        <DirectoryBadgeImage src="https://saaslineup.com/badge/toolblip.svg" alt="Featured on SaaSLineup" width="182" height="46" fallback="SaaSLineup" />
-      </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://domainrating.lol/tool/toolblip-com">
         <DirectoryBadgeImage src="https://domainrating.lol/badge.svg" alt="Listed on domainrating.lol" width="160" height="40" fallback="domainrating.lol" />
       </DirectoryBadgeLink>
@@ -448,9 +436,6 @@ function DirectoryBadges() {
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://apptooling.com/" target="_blank" rel="noopener">
         <span className="tb-v2-directory-text">Featured on AppTooling</span>
-      </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://themicrosaasdir.com/product/toolblip?ref=badge" rel="dofollow">
-        <DirectoryBadgeImage src="https://themicrosaasdir.com/badge/toolblip.svg" alt="Featured on TheMicroSaaSDir" width="160" height="44" fallback="TheMicroSaaSDir" />
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://launchstag.com/p/tool-1792035055558" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://launchstag.com/badge-light.svg" alt="Featured on Launchstag" width="198" height="62" fallback="Launchstag" />
@@ -526,9 +511,6 @@ function DirectoryBadges() {
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://aitoolslist.tools" target="_blank" rel="dofollow">
         <DirectoryBadgeImage src="https://aitoolslist.tools/badges/aitoolslist-listed-light.svg" alt="Listed on AiToolsList.Tools" width="220" height="58" fallback="AiToolsList.Tools" />
-      </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://thedevtoolslist.com/product/toolblip?ref=badge" rel="dofollow">
-        <DirectoryBadgeImage src="https://thedevtoolslist.com/badge/toolblip.svg" alt="Featured on TheDevToolsList" width="160" height="44" fallback="TheDevToolsList" />
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://softwarecomoservicio.com">
         <DirectoryBadgeImage src="https://softwarecomoservicio.com/badge/badge-dark.svg" alt="Featured on Software Como Servicio" width="178" height="40" fallback="Software Como Servicio" />
@@ -809,15 +791,8 @@ function DirectoryBadges() {
       <DirectoryBadgeLink href="https://launchdog.dev/p/toolblip?ref=badge">
         <DirectoryBadgeImage src="https://launchdog.dev/badges/toolblip.svg" alt="Launching on Launchdog" width="200" height="54" fallback="Launchdog" />
       </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://saasdirectorypro.com/launch/toolblip" target="_blank" rel="nofollow">
-        <DirectoryBadgeImage src="https://saasdirectorypro.com/badge/toolblip.svg?kind=listed&amp;shape=standard&amp;mode=auto&amp;size=m&amp;v=2" alt="Listed on SaaS Directory Pro" width="250" height="54" decoding="async" fallback="SaaS Directory Pro" />
-      </DirectoryBadgeLink>
-      <script async src="https://saasdirectorypro.com/badge/toolblip.js" />
       <DirectoryBadgeLink href="https://launchbuff.com/products/toolblip-0nnb3c" target="_blank" rel="noopener noreferrer" title="Featured on LaunchBuff">
         <DirectoryBadgeImage src="https://launchbuff.com/badge-featured-dark.svg" alt="Featured on LaunchBuff" width="256" height="80" fallback="LaunchBuff" />
-      </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://saasdirectorylist.com/launch/toolblip" target="_blank" rel="nofollow">
-        <DirectoryBadgeImage src="https://saasdirectorylist.com/badge/toolblip.svg?kind=listed&amp;shape=standard&amp;mode=light&amp;size=m&amp;v=2" alt="Listed on SaaS Directory List" width="250" height="54" decoding="async" fallback="SaaS Directory List" />
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://101aitools.com" target="_blank">
         <DirectoryBadgeImage src="/directory-badges/101aitools.svg" alt="Featured on 101 AI Tools" width="360" height="72" fallback="101 AI Tools" />
@@ -825,7 +800,6 @@ function DirectoryBadges() {
       <DirectoryBadgeLink href="https://shiporsleep.com/" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://shiporsleep.com/badges/listed-on-shiporsleep.svg" alt="Listed on ShipOrSleep" width="190" height="56" loading="eager" fallback="ShipOrSleep" />
       </DirectoryBadgeLink>
-      <script async src="https://saasdirectorylist.com/badge/toolblip.js" />
     </div>
   );
 }
