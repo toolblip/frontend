@@ -822,6 +822,9 @@ function DirectoryBadges() {
       <DirectoryBadgeLink href="https://101aitools.com" target="_blank">
         <DirectoryBadgeImage src="/directory-badges/101aitools.svg" alt="Featured on 101 AI Tools" width="360" height="72" fallback="101 AI Tools" />
       </DirectoryBadgeLink>
+      <DirectoryBadgeLink href="https://shiporsleep.com/" target="_blank" rel="noopener">
+        <DirectoryBadgeImage src="https://shiporsleep.com/badges/listed-on-shiporsleep.svg" alt="Listed on ShipOrSleep" width="190" height="56" loading="eager" fallback="ShipOrSleep" />
+      </DirectoryBadgeLink>
       <script async src="https://saasdirectorylist.com/badge/toolblip.js" />
     </div>
   );
