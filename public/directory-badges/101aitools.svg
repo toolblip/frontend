@@ -1,0 +1,28 @@
+<svg width="360" height="72" viewBox="0 0 600 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Subtle Outer Shadow/Glow -->
+  <rect x="10" y="10" width="580" height="100" rx="20" fill="black" fill-opacity="0.1" />
+
+  <!-- Outer White Border -->
+  <rect x="15" y="15" width="570" height="90" rx="18" fill="white" />
+
+  <!-- Main Black Body -->
+  <rect x="20" y="20" width="560" height="80" rx="15" fill="#111111" />
+
+  <!-- Text Content: FEATURED ON 101 AI TOOLS -->
+  <text
+    x="40"
+    y="72"
+    fill="white"
+    style="font-family: 'Arial Narrow', Arial, sans-serif; font-size: 40px; font-weight: 900; text-transform: uppercase; letter-spacing: -1px;"
+  >FEATURED ON 101 AI TOOLS</text>
+
+  <!-- Yellow Star: +10px down, ~10px smaller (scale ~50/60) -->
+  <g transform="translate(0, 10)">
+    <g transform="translate(530, 60) scale(0.833) translate(-530, -60)">
+      <path
+        d="M530 60L511.5 71.5L515 50.5L499.5 35.5L520.5 32.5L530 13L539.5 32.5L560.5 35.5L545 50.5L548.5 71.5L530 60Z"
+        fill="#EBC03F"
+      />
+    </g>
+  </g>
+</svg>

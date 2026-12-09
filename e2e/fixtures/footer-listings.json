@@ -670,15 +670,7 @@
     "rel": "noopener"
   },
   {
-    "href": "https://bunny.directory/product/toolblip"
-  },
-  {
     "href": "https://braginpublic.com/?utm_source=badge&utm_medium=referral",
-    "target": "_blank",
-    "rel": "noopener"
-  },
-  {
-    "href": "https://smartees.tech/t/toolblip",
     "target": "_blank",
     "rel": "noopener"
   },
@@ -1295,5 +1287,9 @@
     "href": "https://saasdirectorylist.com/launch/toolblip",
     "target": "_blank",
     "rel": "nofollow"
+  },
+  {
+    "href": "https://101aitools.com",
+    "target": "_blank"
   }
 ]
