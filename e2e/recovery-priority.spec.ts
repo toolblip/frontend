@@ -80,7 +80,7 @@ test('priority discovery SSR, HTTP metadata, sitemap counts and unknown blog', a
   // ~50 sequential cold `next dev` renders (every reviewed slug, tutorial and hub):
   // 17s locally, past the default 30s on CI runners once reviewed slugs reached 39.
   test.setTimeout(120_000);
-  expect(Object.keys(consolidatedAliases)).toHaveLength(46);
+  expect(Object.keys(consolidatedAliases)).toHaveLength(47);
   expect(Object.keys(categoricalAliases)).toHaveLength(9);
   for (const path of ['/', '/all-tools']) {
     const response=await request.get(path);expect(response.status()).toBe(200);const html=await response.text();
