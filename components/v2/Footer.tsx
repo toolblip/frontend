@@ -431,14 +431,8 @@ function DirectoryBadges() {
       <DirectoryBadgeLink href="https://www.webprojectlist.com/toolblip/" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://www.webprojectlist.com/static/backlink/webprojectlist_name_logo.6a3366e98900.webp" alt="WebProjectList Badge" width="200" height="40" fallback="WebProjectList" />
       </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://bunny.directory/product/toolblip">
-        <DirectoryBadgeImage src="https://bunny.directory/product/toolblip/badge.svg?theme=light" alt="Toolblip badge" width="200" height="50" fallback="bunny.directory" />
-      </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://braginpublic.com/?utm_source=badge&utm_medium=referral" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://braginpublic.com/badge?theme=light" alt="Featured on Brag in Public" width="208" height="54" fallback="Brag in Public" />
-      </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://smartees.tech/t/toolblip" target="_blank" rel="noopener">
-        <DirectoryBadgeImage src="https://smartees.tech/badge/smartees-listed-dark.svg" alt="Featured on Smartees" width="184" height="44" fallback="Smartees" />
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://www.norohunt.com" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://www.norohunt.com/images/norohunt-light.svg" alt="Featured on NoroHunt" width="185" height="48" fallback="NoroHunt" />
@@ -824,6 +818,9 @@ function DirectoryBadges() {
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://saasdirectorylist.com/launch/toolblip" target="_blank" rel="nofollow">
         <DirectoryBadgeImage src="https://saasdirectorylist.com/badge/toolblip.svg?kind=listed&amp;shape=standard&amp;mode=light&amp;size=m&amp;v=2" alt="Listed on SaaS Directory List" width="250" height="54" decoding="async" fallback="SaaS Directory List" />
+      </DirectoryBadgeLink>
+      <DirectoryBadgeLink href="https://101aitools.com" target="_blank">
+        <DirectoryBadgeImage src="/directory-badges/101aitools.svg" alt="Featured on 101 AI Tools" width="360" height="72" fallback="101 AI Tools" />
       </DirectoryBadgeLink>
       <script async src="https://saasdirectorylist.com/badge/toolblip.js" />
     </div>

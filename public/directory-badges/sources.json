@@ -159,6 +159,14 @@
       "fallback": true,
       "reason": "Supplied embed is a text link",
       "retrieved_on": "2026-10-05"
+    },
+    {
+      "name": "101 AI Tools",
+      "source": "https://101aitools.com/badge-featured-101aitools.svg",
+      "file": "101aitools.svg",
+      "sha256": "b8f55ff5ff2f79d444ccd20a1de3909fdc49860ed66718368d598a51bd26d604",
+      "reason": "Required for the listing. Light variant: black body with white border reads on both themes.",
+      "retrieved_on": "2026-12-09"
     }
   ]
 }
