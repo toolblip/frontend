@@ -3,6 +3,7 @@ import type { Tool } from '@/data/tools';
 import { ToolUI } from './[slug]/ToolUI';
 import ToolEngagementBar from '@/components/tools/ToolEngagementBar';
 import ToolContentSection from '@/components/tools/ToolContentSection';
+import CaseConverterReference from '@/components/tools/CaseConverterReference';
 import FaqSection from '@/components/v2/FaqSection';
 import ToolWrapper from '@/components/tools/ToolWrapper';
 import RelatedTools from '@/components/tools/RelatedTools';
@@ -68,6 +69,8 @@ export default function ToolDetailView({ tool }: { tool: Tool }) {
         )}
 
         <ToolContentSection toolName={tool.name} content={shownContent} />
+
+        {tool.slug === 'case-converter' && <CaseConverterReference />}
 
         <RelatedTools slug={tool.slug} category={tool.category} />
         <RelatedBlogPosts toolSlug={tool.slug} toolName={tool.name} category={tool.category} tags={tool.tags} />
