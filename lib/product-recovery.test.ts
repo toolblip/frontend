@@ -5,6 +5,7 @@ import * as jsxRuntime from 'react/jsx-runtime';
 import { Fragment, type ReactElement } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import * as security from './developer-security/primitives';
+import * as caseConvert from './case-convert';
 import { matchRegex } from './developer-general/regex';
 import { encodeCanvas } from './media-conversion/image';
 import { markdownTable } from './media-conversion/data';
@@ -47,7 +48,8 @@ describe('selected UI boundary repairs', () => {
   });
   it.each(['CaseConverterClient', 'WordCounterClient'])('%s reports clipboard failure and only marks success after resolution', async name => {
     const writeText = vi.fn().mockRejectedValueOnce(new Error('Denied')).mockResolvedValueOnce(undefined);
-    const render = component(name, {}, { navigator: { clipboard: { writeText } } });
+    const modules = name === 'CaseConverterClient' ? { '@/lib/case-convert': caseConvert } : {};
+    const render = component(name, modules, { navigator: { clipboard: { writeText } } });
     field(render(), 'textarea').props.onChange({ target: { value: 'Hello world.' } });
     const label = name === 'CaseConverterClient' ? 'Copy UPPER' : 'Copy';
     await button(render(), label).props.onClick();

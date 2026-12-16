@@ -25,7 +25,7 @@ const SEO_TITLE_OVERRIDES: Record<string, string> = {
   'image-resizer': 'Image Resizer - Free Exact Pixel Resize',
   // Wave 1 head terms (DataForSEO 2026-10-08).
   'json-formatter': 'JSON Formatter - Free Beautify & Minify',
-  'case-converter': 'Case Converter - Free camelCase, snake_case & More',
+  'case-converter': 'Case Converter - Free camelCase & snake_case',
   'regex-tester': 'Regex Tester - Free JavaScript Pattern Tester',
   'base64-encoder-decoder': 'Base64 Decode & Encode - Free UTF-8 Tool',
   'uuid-generator': 'UUID Generator - Free Random UUID v4',
