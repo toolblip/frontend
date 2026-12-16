@@ -4,6 +4,7 @@ import { ToolUI } from './[slug]/ToolUI';
 import ToolEngagementBar from '@/components/tools/ToolEngagementBar';
 import ToolContentSection from '@/components/tools/ToolContentSection';
 import CaseConverterReference from '@/components/tools/CaseConverterReference';
+import ContrastCheckerReference from '@/components/tools/ContrastCheckerReference';
 import FaqSection from '@/components/v2/FaqSection';
 import ToolWrapper from '@/components/tools/ToolWrapper';
 import RelatedTools from '@/components/tools/RelatedTools';
@@ -71,6 +72,7 @@ export default function ToolDetailView({ tool }: { tool: Tool }) {
         <ToolContentSection toolName={tool.name} content={shownContent} />
 
         {tool.slug === 'case-converter' && <CaseConverterReference />}
+        {tool.slug === 'contrast-checker' && <ContrastCheckerReference />}
 
         <RelatedTools slug={tool.slug} category={tool.category} />
         <RelatedBlogPosts toolSlug={tool.slug} toolName={tool.name} category={tool.category} tags={tool.tags} />
