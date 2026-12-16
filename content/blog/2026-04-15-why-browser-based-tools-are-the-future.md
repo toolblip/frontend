@@ -48,4 +48,4 @@ Browser capabilities have matured enormously. WebAssembly, Web Workers, the File
 
 The future of developer tooling isn't an app you install. It's a URL you remember.
 
-👉 **[Try browser-based tools on Toolblip →](/tools)** No sign-up, no data collection, no installs  -  just open and go.
+👉 **[Try browser-based tools on Toolblip →](/tools)** No sign-up, no installs  -  just open and go.

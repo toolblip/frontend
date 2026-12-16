@@ -250,4 +250,4 @@ Bookmark these. You'll use them more than you expect.
 
 Stop wrestling with JSON in text editors. The next time you get an `Unexpected token` error, paste it into the [JSON Formatter](/tools/json-formatter) first  -  odds are you'll have your answer in under 10 seconds.
 
-All Toolblip tools run entirely in your browser. No signup, no data collection, no tracking. Just fast, focused utilities that do one thing well.
+All Toolblip tools run entirely in your browser. No signup, and your input never leaves your browser. Just fast, focused utilities that do one thing well.

@@ -29,7 +29,7 @@ export default function DonatePage() {
 
           <div className="tb-v2-article-section">
             <p>
-              Toolblip is free, forever. No login, no tracking, no paywalls. If it saved you 10 minutes today,
+              Toolblip is free, forever. No login needed for the tools, no paywalls, and your input stays in your browser. If it saved you 10 minutes today,
               a coffee keeps the lights on.
             </p>
           </div>
