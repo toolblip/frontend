@@ -284,7 +284,7 @@ Select your version, set a batch size, and copy. You can also:
 - See the hex breakdown of each UUID to understand its structure
 - Validate UUIDs you paste in
 
-All generation uses the Web Crypto API for the random bits. No tracking, no accounts, no upload.
+All generation uses the Web Crypto API for the random bits. No accounts, no upload.
 
 ---
 

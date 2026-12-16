@@ -199,7 +199,7 @@ Passing contrast ratios doesn't mean your UI is fully accessible to color-blind 
 
 Most contrast checking tools require you to upload a screenshot or install a browser extension. That means your UI  -  potentially pre-launch, confidential, or client work  -  goes to a third-party server.
 
-Toolblip's [Contrast Checker](/tools/contrast-checker) runs entirely in your browser. You enter color values directly. No image upload. No server. No tracking. Your design stays yours.
+Toolblip's [Contrast Checker](/tools/contrast-checker) runs entirely in your browser. You enter color values directly. No image upload. No server. Your design stays yours.
 
 This matters especially for:
 

@@ -39,7 +39,7 @@ export default function DonatePage() {
 
       <div className="space-y-6" style={{ fontSize: '17px', color: 'var(--fg-1)', lineHeight: 1.75 }}>
         <p>
-          Toolblip is free and always will be. No ads, no tracking, no paywalls.
+          Toolblip is free and always will be. No ads, no paywalls, and your tool input stays in your browser.
           If you find our tools useful, consider supporting us to help cover hosting
           and development costs.
         </p>
