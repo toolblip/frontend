@@ -29,6 +29,7 @@ describe('AI crawler policy', () => {
     expect(classifyUserAgent('Mozilla/5.0 (compatible; bingbot/2.0)')).toBe('search');
     expect(classifyUserAgent('Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)')).toBe('search');
     expect(classifyUserAgent('Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)')).toBe('search');
+    expect(classifyUserAgent('SEO-Skill/0.80.0 (+https://seoskill.dev)')).toBe('search');
     expect(classifyUserAgent('Mozilla/5.0 Chrome/120.0 Safari/537.36')).toBe('browser');
     expect(classifyUserAgent('curl/8.7.1')).toBe('abusive');
     expect(classifyUserAgent('')).toBe('abusive');

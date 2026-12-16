@@ -43,7 +43,7 @@ export const PRIVATE_PATHS = [
 ] as const;
 
 // SEO audit crawlers we use ourselves: search-sized budget, but kept out of robots.txt and llms.txt lists.
-const SEO_AUDIT_TOKENS = ['semrushbot', 'ahrefsbot', 'dataforseobot'];
+const SEO_AUDIT_TOKENS = ['semrushbot', 'ahrefsbot', 'dataforseobot', 'seo-skill/'];
 
 const ABUSIVE_TOKENS = [
   'bytespider',
