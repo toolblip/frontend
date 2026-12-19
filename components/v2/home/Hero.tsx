@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import HeroToyOnView from './HeroToyOnView';
+import SiteViewsBadge from './SiteViewsBadge';
 import { IconArrow, IconShield, IconZap, IconGift } from '@/components/v2/icons';
 
 export default function Hero({ toolCount }: { toolCount: number }) {
@@ -8,6 +9,9 @@ export default function Hero({ toolCount }: { toolCount: number }) {
       <div className="tb-v2-container">
         <div className="tb-v2-hero-grid">
           <div>
+            <div className="tb-v2-hero-top">
+              <SiteViewsBadge />
+            </div>
             <div className="tb-v2-kicker">{toolCount} tools · free browser tools</div>
             <h1>
               The dev tools<br />

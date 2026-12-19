@@ -11,16 +11,11 @@ import { recordRecentTool } from "@/lib/toolHistory";
 import { getToolPathBySlug } from "@/lib/tool-path";
 import FavoriteListMenu from "@/components/lists/FavoriteListMenu";
 import ShareCard, { type ShareChannelLink } from "@/components/share/ShareCard";
-import ScrollingViewCountBadge from "@/components/tools/ScrollingViewCountBadge";
 import { XIcon, FacebookIcon, WhatsAppIcon, LinkedInIcon, MessengerIcon, SnapchatIcon, EmailIcon, ShareGlyphIcon, SOCIAL_COLORS } from "@/components/share/shareIcons";
 
 type EngagementStats = {
   slug: string;
   views: number;
-  views_365d?: number;
-  views_180d?: number;
-  views_90d?: number;
-  views_30d?: number;
   shares: number;
   favorites: number;
   viewer_favorited: boolean;
@@ -38,10 +33,6 @@ type IconProps = { className?: string };
 const fallbackStats = (slug: string): EngagementStats => ({
   slug,
   views: 0,
-  views_365d: 0,
-  views_180d: 0,
-  views_90d: 0,
-  views_30d: 0,
   shares: 0,
   favorites: 0,
   viewer_favorited: false,
@@ -83,6 +74,15 @@ function HeartOutlineIcon({ className = "h-6 w-6" }: IconProps) {
   return (
     <svg className={className} width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M12 20.2s-7-4.2-9.1-8.6C1.4 8.5 3 5 6.6 5c2 0 3.8 1.3 5.4 3.5C13.6 6.3 15.4 5 17.4 5c3.6 0 5.2 3.5 3.7 6.6C19 16 12 20.2 12 20.2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function EyeIcon({ className = "h-5 w-5" }: IconProps) {
+  return (
+    <svg className={className} width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
     </svg>
   );
 }
@@ -298,10 +298,6 @@ export default function ToolEngagementBar({ toolName, toolSlug, toolIcon = "🧰
     setStats((current) => ({
       ...current,
       views: Math.max(current.views, incoming.views),
-      views_365d: Math.max(current.views_365d ?? 0, incoming.views_365d ?? incoming.views),
-      views_180d: Math.max(current.views_180d ?? 0, incoming.views_180d ?? incoming.views),
-      views_90d: Math.max(current.views_90d ?? 0, incoming.views_90d ?? incoming.views),
-      views_30d: Math.max(current.views_30d ?? 0, incoming.views_30d ?? incoming.views),
       shares: Math.max(current.shares, incoming.shares),
     }));
   }
@@ -635,7 +631,14 @@ export default function ToolEngagementBar({ toolName, toolSlug, toolIcon = "🧰
         )}
       </div>
 
-      <ScrollingViewCountBadge stats={stats} />
+      <span
+        data-testid="tool-view-count"
+        className="inline-flex items-center gap-1.5 rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-sm font-medium text-gray-600 shadow-sm dark:border-gray-800 dark:bg-gray-950 dark:text-gray-300"
+        aria-label={`Views ${formatCount(stats.views)}`}
+      >
+        <EyeIcon className="h-4 w-4" />
+        <span className="font-bold text-gray-800 dark:text-gray-100">{formatCount(stats.views)}</span>
+      </span>
 
       <div className="relative ml-auto">
         <div className="flex items-stretch overflow-hidden rounded-xl">

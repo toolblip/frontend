@@ -8,6 +8,7 @@ import StepUpDialog from "@/components/auth/StepUpDialog";
 import Analytics from "@/components/Analytics";
 import ThemeProvider from "@/components/ThemeProvider";
 import TopLoader from "@/components/TopLoader";
+import SiteViewTracker from "@/components/SiteViewTracker";
 import BrowserPolicyBoundary from "@/components/BrowserPolicyBoundary";
 import Shell from "@/components/v2/Shell";
 import Footer from "@/components/v2/Footer";
@@ -186,6 +187,7 @@ export default function RootLayout({
         <ThemeProvider>
           <PwaProvider>
             <AuthProvider>
+              <SiteViewTracker />
               <Suspense fallback={null}>
                 <TopLoader />
               </Suspense>
