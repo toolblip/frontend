@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import {
   SITE_VIEW_WINDOWS,
+  countBetween,
   formatSiteViews,
   mergeSiteViewCounts,
   parseSiteViewCounts,
@@ -70,4 +71,17 @@ test("site view count formatting uses grouped numbers", () => {
   expect(formatSiteViews(4321)).toBe("4,321");
   expect(formatSiteViews(1234567)).toBe("1,234,567");
   expect(formatSiteViews(Number.NaN)).toBe("0");
+});
+
+test("countBetween counts up and down and reaches both endpoints", () => {
+  expect(countBetween(1000, 2000, 0)).toBe(1000);
+  expect(countBetween(1000, 2000, 1)).toBe(2000);
+  expect(countBetween(1000, 2000, 0.5)).toBeGreaterThan(1000);
+  expect(countBetween(1000, 2000, 0.5)).toBeLessThan(2000);
+  expect(countBetween(2000, 1000, 0)).toBe(2000);
+  expect(countBetween(2000, 1000, 1)).toBe(1000);
+  expect(countBetween(2000, 1000, 0.5)).toBeLessThan(2000);
+  expect(countBetween(2000, 1000, 0.5)).toBeGreaterThan(1000);
+  expect(countBetween(1000, 2000, 2)).toBe(2000);
+  expect(countBetween(1000, 2000, -1)).toBe(1000);
 });

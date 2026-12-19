@@ -2,28 +2,71 @@ import { expect, test } from '@playwright/test';
 import { MOCK_URL, resetMockBackend } from './fixtures/users';
 import { waitForToolHandler } from './tools/react-readiness';
 
-test('homepage hero spins and scrolls site views through 30 days, 90 days, 365 days, and lifetime', async ({ page, request }) => {
-  test.setTimeout(60_000);
+async function sampleCounts(page: import('@playwright/test').Page, durationMs: number) {
+  return page.evaluate((duration) => new Promise<number[]>((resolve) => {
+    const values: number[] = [];
+    const read = () => {
+      const text = document.querySelector('[data-testid="site-views-count"]')?.textContent ?? '';
+      const value = Number(text.replace(/,/g, ''));
+      if (Number.isFinite(value)) values.push(value);
+    };
+    const start = performance.now();
+    read();
+    const tick = () => {
+      read();
+      if (performance.now() - start < duration) requestAnimationFrame(tick);
+      else resolve(values);
+    };
+    requestAnimationFrame(tick);
+  }), durationMs);
+}
+
+test('homepage hero centers a blinking site views badge and counts through 30 days, 90 days, 365 days, and lifetime', async ({ page, request }) => {
+  test.setTimeout(75_000);
   await resetMockBackend(request);
   await page.goto('/');
 
   const badge = page.getByTestId('site-views-badge');
+  const count = page.getByTestId('site-views-count');
   await expect(badge).toBeVisible();
   await expect(badge).toHaveAttribute(
     'aria-label',
-    'Site views: 30 days 1,001, 90 days 2,001, 365 days 3,001, Lifetime 4,322',
+    '30 days views 1,001, 90 days views 2,001, 365 days views 3,001, Lifetime views 4,322',
     { timeout: 15000 },
   );
-  await expect(page.getByTestId('site-views-count-views_30d')).toHaveText('1,001');
-  const animationName = await badge
-    .locator('.tb-home-site-views-orbit svg')
-    .evaluate((el) => getComputedStyle(el).animationName);
-  expect(animationName).toBe('tb-site-views-spin');
+
+  const dot = badge.locator('.tb-home-site-views-dot');
+  expect(await dot.evaluate((el) => getComputedStyle(el).animationName)).toBe('tb-site-views-blink');
+  expect(await dot.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(34, 197, 94)');
+  expect(await badge.locator('.tb-home-site-views-window').evaluate((el) => getComputedStyle(el).animationName))
+    .toBe('tb-site-view-label-in');
+
+  const centered = await badge.evaluate((el) => {
+    const hero = el.closest('.tb-v2-hero');
+    if (!hero) return false;
+    const badgeBox = el.getBoundingClientRect();
+    const heroBox = hero.getBoundingClientRect();
+    return Math.abs((badgeBox.left + badgeBox.width / 2) - (heroBox.left + heroBox.width / 2)) < 2;
+  });
+  expect(centered).toBe(true);
 
   await expect(badge).toHaveAttribute('data-window', 'views_30d', { timeout: 15000 });
+  await expect(count).toHaveText('1,001', { timeout: 3000 });
   await expect(badge).toHaveAttribute('data-window', 'views_90d', { timeout: 5000 });
+  const upSample = await sampleCounts(page, 500);
+  expect(upSample.some((value) => value > 1001 && value < 2001)).toBe(true);
+  await expect(count).toHaveText('2,001', { timeout: 2000 });
+
   await expect(badge).toHaveAttribute('data-window', 'views_365d', { timeout: 5000 });
+  await expect(count).toHaveText('3,001', { timeout: 2000 });
+
   await expect(badge).toHaveAttribute('data-window', 'views', { timeout: 5000 });
+  await expect(count).toHaveText('4,322', { timeout: 2000 });
+
+  await expect(badge).toHaveAttribute('data-window', 'views_30d', { timeout: 5000 });
+  const downSample = await sampleCounts(page, 500);
+  expect(downSample.some((value) => value < 4322 && value > 1001)).toBe(true);
+  await expect(count).toHaveText('1,001', { timeout: 2000 });
 
   await page.goto('/tools/json-formatter');
   await expect.poll(async () => {
@@ -36,8 +79,9 @@ test('homepage hero spins and scrolls site views through 30 days, 90 days, 365 d
   }).toBe(4323);
 
   await page.goto('/');
-  await expect(page.getByTestId('site-views-count-views_30d')).toHaveText('1,003', { timeout: 15000 });
-  await expect(badge).toHaveAttribute('aria-label', /Lifetime 4,324/, { timeout: 15000 });
+  await expect(badge).toHaveAttribute('aria-label', /Lifetime views 4,324/, { timeout: 15000 });
+  await expect(badge).toHaveAttribute('data-window', 'views_30d', { timeout: 15000 });
+  await expect(count).toHaveText('1,003', { timeout: 3000 });
 });
 
 test('mobile HTML retains the demo preview and useful homepage content', async ({ browser, baseURL, request }) => {
