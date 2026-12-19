@@ -7,11 +7,11 @@ export default function Hero({ toolCount }: { toolCount: number }) {
   return (
     <section className="tb-v2-hero">
       <div className="tb-v2-container">
+        <div className="tb-v2-hero-top">
+          <SiteViewsBadge />
+        </div>
         <div className="tb-v2-hero-grid">
           <div>
-            <div className="tb-v2-hero-top">
-              <SiteViewsBadge />
-            </div>
             <div className="tb-v2-kicker">{toolCount} tools · free browser tools</div>
             <h1>
               The dev tools<br />

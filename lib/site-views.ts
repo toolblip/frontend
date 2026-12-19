@@ -39,6 +39,13 @@ export function formatSiteViews(value: number): string {
   return new Intl.NumberFormat("en-US").format(safe);
 }
 
+/** Ease-out count interpolation used when the visible window or live total changes. */
+export function countBetween(from: number, to: number, progress: number): number {
+  const t = Math.min(1, Math.max(0, Number.isFinite(progress) ? progress : 0));
+  const eased = 1 - Math.pow(1 - t, 3);
+  return Math.round(from + (to - from) * eased);
+}
+
 function countValue(value: unknown): number | null {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.trunc(value) : null;
 }

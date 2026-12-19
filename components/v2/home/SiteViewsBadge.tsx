@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   SITE_VIEWS_EVENT,
   SITE_VIEW_WINDOWS,
+  countBetween,
   formatSiteViews,
   mergeSiteViewCounts,
   parseSiteViewCounts,
@@ -11,12 +12,15 @@ import {
 } from "@/lib/site-views";
 
 const ROTATE_INTERVAL_MS = 3200;
+const COUNT_DURATION_MS = 650;
 
 export default function SiteViewsBadge() {
   const [stats, setStats] = useState<SiteViewCounts | null>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [canRotate, setCanRotate] = useState(true);
+  const [displayCount, setDisplayCount] = useState<number | null>(null);
+  const displayRef = useRef<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -63,15 +67,46 @@ export default function SiteViewsBadge() {
     return () => window.clearInterval(timer);
   }, [canRotate, paused]);
 
-  const frames = SITE_VIEW_WINDOWS.map((window) => ({
-    ...window,
-    count: stats ? stats[window.key] : null,
-  }));
-  const current = frames[index];
-  const summary = frames
-    .map((frame) => `${frame.label} ${frame.count === null ? "loading" : formatSiteViews(frame.count)}`)
+  const current = SITE_VIEW_WINDOWS[index];
+  const target = stats ? stats[current.key] : null;
+
+  useEffect(() => {
+    if (target === null) return;
+    const reduceMotion = !canRotate
+      || (typeof window !== "undefined"
+        && typeof window.matchMedia === "function"
+        && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    const from = displayRef.current ?? 0;
+    if (reduceMotion || from === target) {
+      displayRef.current = target;
+      setDisplayCount(target);
+      return;
+    }
+
+    const start = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / COUNT_DURATION_MS);
+      const value = countBetween(from, target, progress);
+      displayRef.current = value;
+      setDisplayCount(value);
+      if (progress < 1) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        displayRef.current = target;
+        setDisplayCount(target);
+      }
+    };
+    frame = requestAnimationFrame(tick);
+
+    return () => cancelAnimationFrame(frame);
+  }, [target, canRotate]);
+
+  const summary = SITE_VIEW_WINDOWS
+    .map((window) => `${window.label} views ${stats ? formatSiteViews(stats[window.key]) : "loading"}`)
     .join(", ");
-  const label = `Site views: ${summary}`;
+  const label = summary;
 
   return (
     <span
@@ -83,29 +118,15 @@ export default function SiteViewsBadge() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <span className="tb-home-site-views-orbit" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-          <circle cx="12" cy="12" r="9" stroke="currentColor" opacity="0.2" strokeWidth="2.5" />
-          <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-        </svg>
-      </span>
-      <span className="tb-home-site-views-static">Site views</span>
-      <span className="tb-home-site-views-ticker" aria-hidden="true">
-        <span
-          className="tb-home-site-views-track"
-          style={{ transform: `translateY(-${(index * 100) / frames.length}%)` }}
-        >
-          {frames.map((frame) => (
-            <span key={frame.key} className="tb-home-site-views-frame">
-              <span className="tb-home-site-views-window">{frame.label}</span>
-              <strong className="tb-home-site-views-count" data-testid={`site-views-count-${frame.key}`}>
-                {frame.count === null ? "—" : formatSiteViews(frame.count)}
-              </strong>
-            </span>
-          ))}
+      <span className="tb-home-site-views-dot" aria-hidden="true" />
+      <span className="tb-home-site-views-window-clip" aria-hidden="true">
+        <span key={current.key} className="tb-home-site-views-window">
+          {current.label} views
         </span>
       </span>
+      <strong className="tb-home-site-views-count" data-testid="site-views-count" aria-hidden="true">
+        {displayCount === null ? "—" : formatSiteViews(displayCount)}
+      </strong>
     </span>
   );
 }
