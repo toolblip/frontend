@@ -22,8 +22,9 @@ test('tool pages render templated share left, inert views, and favorite hard rig
   await expect(favoriteButton).toContainText('Favorite');
   await expect(favoriteButton).not.toContainText('Favorites 0');
   await expect(favoriteCount).toHaveText('0');
-  await expect(viewCount).toHaveText('1');
+  await expect(viewCount).toContainText('1');
   await expect(viewCount).toHaveAttribute('aria-label', /Views \d+/);
+  await expect(viewCount).toHaveAttribute('data-window', 'views_365d');
   await expect(page.getByRole('button', { name: /Views/i })).toHaveCount(0);
   await expect(viewCount).toHaveJSProperty('tagName', 'SPAN');
 
@@ -98,6 +99,19 @@ test('tool pages render templated share left, inert views, and favorite hard rig
   await expect(loginDialog.getByRole('link', { name: /Create account/i })).toHaveAttribute('href', /\/signup\?next=%2Ftools%2Fjson-formatter(&|%26)favorite=1/);
   await expect(loginDialog.getByRole('link', { name: /Full login/i })).toHaveCount(0);
 
+});
+
+test('view badge scrolls through 365, 180, 90 and 30 day counts', async ({ page }) => {
+  await page.goto('/tools/json-formatter');
+
+  const viewCount = page.getByTestId('tool-view-count');
+  await expect(viewCount).toHaveAttribute('aria-label', /Views 1 /);
+  await expect(viewCount).toHaveAttribute('data-window', 'views_365d');
+  await expect(viewCount).toHaveAttribute('aria-label', /365 day views 1, 180 day views 1, 90 day views 1, 30 day views 1/);
+
+  await expect(viewCount).toHaveAttribute('data-window', 'views_180d', { timeout: 6000 });
+  await expect(viewCount).toHaveAttribute('data-window', 'views_90d', { timeout: 6000 });
+  await expect(viewCount).toHaveAttribute('data-window', 'views_30d', { timeout: 6000 });
 });
 
 test('guest users can register from the favorite prompt and auto-favorite on return', async ({ page }) => {

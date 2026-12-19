@@ -138,6 +138,10 @@ function engagementPayload(slug, req) {
   return {
     slug,
     views: stats.views,
+    views_365d: stats.views,
+    views_180d: stats.views,
+    views_90d: stats.views,
+    views_30d: stats.views,
     shares: stats.shares,
     favorites: stats.favorites,
     viewer_favorited: Boolean(email && userFavorites.get(email)?.has(slug)),

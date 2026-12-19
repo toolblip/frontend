@@ -2051,6 +2051,15 @@ button.tb-v2-mm-more-row-btn {
 .tb-v2-share-btn:hover { background: var(--surface-2); border-color: var(--line-2); color: var(--fg-0); }
 .tb-v2-share-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
+/* Scrolling view count badge */
+.tb-view-count-track {
+  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-view-count-track { transition: none; }
+}
+
 /* Tool card */
 .tb-v2-tool-card {
   background: var(--surface);
