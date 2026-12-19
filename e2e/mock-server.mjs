@@ -17,7 +17,8 @@ const challenges = new Map(); // challenge_id -> { email | null, used }
 const passkeys = new Map(); // email -> [{ id, name, created_at, last_used_at, transports }]
 const steppedUpUntil = new Map(); // bearer token -> ms epoch
 const sponsors = new Map(); // id -> admin sponsor view fields
-let siteViews = 0;
+const SITE_VIEW_KEYS = ['views', 'views_30d', 'views_90d', 'views_365d'];
+let siteViews = { views: 4321, views_30d: 1000, views_90d: 2000, views_365d: 3000 };
 let nextPasskeyId = 1;
 let nextChallenge = 1;
 let nextId = 1;
@@ -162,7 +163,7 @@ function reset() {
   challenges.clear();
   passkeys.clear();
   steppedUpUntil.clear();
-  siteViews = 4321;
+  siteViews = { views: 4321, views_30d: 1000, views_90d: 2000, views_365d: 3000 };
   sponsors.clear();
   sponsors.set(1, { id: 1, domain: 'acme.dev', url: 'https://acme.dev', name: 'Acme', tagline: 'Rockets for devs', email: 'ops@acme.dev', status: 'active', clicks: 34, views: 1240, balance_cents: 2500, created_at: '2026-10-01T00:00:00.000Z' });
   sponsors.set(2, { id: 2, domain: 'spam.example', url: 'https://spam.example', name: null, tagline: null, email: 'x@spam.example', status: 'blocked', clicks: 0, views: 3, balance_cents: 0, created_at: '2026-10-02T00:00:00.000Z' });
@@ -253,10 +254,10 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (url.pathname === '/api/site/views') {
-    if (req.method === 'GET') return json(res, 200, { data: { views: siteViews } });
+    if (req.method === 'GET') return json(res, 200, { data: { ...siteViews } });
     if (req.method === 'POST') {
-      siteViews += 1;
-      return json(res, 200, { data: { views: siteViews } });
+      for (const key of SITE_VIEW_KEYS) siteViews[key] += 1;
+      return json(res, 200, { data: { ...siteViews } });
     }
   }
 
