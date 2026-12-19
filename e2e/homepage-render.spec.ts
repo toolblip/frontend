@@ -1,5 +1,29 @@
 import { expect, test } from '@playwright/test';
+import { MOCK_URL, resetMockBackend } from './fixtures/users';
 import { waitForToolHandler } from './tools/react-readiness';
+
+test('homepage hero shows a spinning site-wide total views badge that updates on every page', async ({ page, request }) => {
+  await resetMockBackend(request);
+  await page.goto('/');
+
+  const badge = page.getByTestId('site-views-badge');
+  await expect(badge).toBeVisible();
+  await expect(badge).toHaveAttribute('aria-label', 'Total site views 4,322');
+  await expect(page.getByTestId('site-views-count')).toHaveText('4,322');
+  const animationName = await badge
+    .locator('.tb-home-site-views-orbit svg')
+    .evaluate((el) => getComputedStyle(el).animationName);
+  expect(animationName).toBe('tb-site-views-spin');
+
+  await page.goto('/tools/json-formatter');
+  await expect.poll(async () => {
+    const res = await request.get(`${MOCK_URL}/api/site/views`);
+    return (await res.json()).data.views;
+  }).toBe(4323);
+
+  await page.goto('/');
+  await expect(page.getByTestId('site-views-count')).toHaveText('4,324');
+});
 
 test('mobile HTML retains the demo preview and useful homepage content', async ({ browser, baseURL, request }) => {
   const response = await request.get('/');

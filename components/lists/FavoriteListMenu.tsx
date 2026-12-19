@@ -6,10 +6,6 @@ import type { FavoriteListSummary } from "./types";
 type EngagementStats = {
   slug: string;
   views: number;
-  views_365d?: number;
-  views_180d?: number;
-  views_90d?: number;
-  views_30d?: number;
   shares: number;
   favorites: number;
   viewer_favorited: boolean;

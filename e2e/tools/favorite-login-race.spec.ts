@@ -27,7 +27,7 @@ for (const refreshOrder of ['before', 'after'] as const) {
     await page.goto('/tools/json-formatter');
     const favorite = page.getByTestId('tool-favorite-button');
     await expect(favorite).toBeEnabled();
-    await expect(page.getByTestId('tool-view-count')).toContainText('1');
+    await expect(page.getByTestId('tool-view-count')).toHaveText('1');
 
     let snapshotReady!: () => void;
     const snapshotCaptured = new Promise<void>(resolve => { snapshotReady = resolve; });
