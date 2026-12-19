@@ -12,13 +12,11 @@ test("site view windows scroll from 30 days through lifetime", () => {
   expect(SITE_VIEW_WINDOWS.map((window) => window.key)).toEqual([
     "views_30d",
     "views_90d",
-    "views_365d",
     "views",
   ]);
   expect(SITE_VIEW_WINDOWS.map((window) => window.label)).toEqual([
     "30 days",
     "90 days",
-    "365 days",
     "Lifetime",
   ]);
 });
@@ -43,13 +41,11 @@ test("site view payload parsing accepts API shapes and falls back to lifetime", 
     views: 1234,
     views_30d: 10,
     views_90d: 20,
-    views_365d: 300,
   });
   expect(parseSiteViewCounts({ views: 7, views_30d: 3 })).toEqual({
     views: 7,
     views_30d: 3,
     views_90d: 7,
-    views_365d: 7,
   });
   expect(parseSiteViewCounts({ data: { views: -1 } })).toBeNull();
   expect(parseSiteViewCounts({ data: { views: "12" } })).toBeNull();
@@ -57,12 +53,11 @@ test("site view payload parsing accepts API shapes and falls back to lifetime", 
 });
 
 test("mergeSiteViewCounts keeps the highest value per window", () => {
-  const current = { views: 4322, views_30d: 1002, views_90d: 2002, views_365d: 3002 };
-  expect(mergeSiteViewCounts(current, { views: 4321, views_30d: 1003, views_90d: 2001, views_365d: 3003 })).toEqual({
+  const current = { views: 4322, views_30d: 1002, views_90d: 2002 };
+  expect(mergeSiteViewCounts(current, { views: 4321, views_30d: 1003, views_90d: 2001 })).toEqual({
     views: 4322,
     views_30d: 1003,
     views_90d: 2002,
-    views_365d: 3003,
   });
   expect(mergeSiteViewCounts(null, current)).toEqual(current);
 });
