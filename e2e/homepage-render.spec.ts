@@ -21,7 +21,7 @@ async function sampleCounts(page: import('@playwright/test').Page, durationMs: n
   }), durationMs);
 }
 
-test('homepage hero centers a blinking site views badge and counts through 30 days, 90 days, 365 days, and lifetime', async ({ page, request }) => {
+test('homepage hero centers a blinking site views badge and counts through 30 days, 90 days, and lifetime', async ({ page, request }) => {
   test.setTimeout(75_000);
   await resetMockBackend(request);
   await page.goto('/');
@@ -31,7 +31,7 @@ test('homepage hero centers a blinking site views badge and counts through 30 da
   await expect(badge).toBeVisible();
   await expect(badge).toHaveAttribute(
     'aria-label',
-    '30 days views 1,001, 90 days views 2,001, 365 days views 3,001, Lifetime views 4,322',
+    '30 days views 1,001, 90 days views 2,001, Lifetime views 4,322',
     { timeout: 15000 },
   );
 
@@ -56,9 +56,6 @@ test('homepage hero centers a blinking site views badge and counts through 30 da
   const upSample = await sampleCounts(page, 500);
   expect(upSample.some((value) => value > 1001 && value < 2001)).toBe(true);
   await expect(count).toHaveText('2,001', { timeout: 2000 });
-
-  await expect(badge).toHaveAttribute('data-window', 'views_365d', { timeout: 5000 });
-  await expect(count).toHaveText('3,001', { timeout: 2000 });
 
   await expect(badge).toHaveAttribute('data-window', 'views', { timeout: 5000 });
   await expect(count).toHaveText('4,322', { timeout: 2000 });

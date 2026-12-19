@@ -3,7 +3,6 @@ export const SITE_VIEWS_EVENT = "toolblip:site-views";
 export const SITE_VIEW_WINDOWS = [
   { key: "views_30d", label: "30 days" },
   { key: "views_90d", label: "90 days" },
-  { key: "views_365d", label: "365 days" },
   { key: "views", label: "Lifetime" },
 ] as const;
 
@@ -13,7 +12,6 @@ export type SiteViewCounts = {
   views: number;
   views_30d: number;
   views_90d: number;
-  views_365d: number;
 };
 
 const SKIP_PREFIXES = [
@@ -62,7 +60,6 @@ export function parseSiteViewCounts(payload: unknown): SiteViewCounts | null {
     views,
     views_30d: countValue(raw.views_30d) ?? views,
     views_90d: countValue(raw.views_90d) ?? views,
-    views_365d: countValue(raw.views_365d) ?? views,
   };
 }
 
@@ -72,6 +69,5 @@ export function mergeSiteViewCounts(current: SiteViewCounts | null, incoming: Si
     views: Math.max(current.views, incoming.views),
     views_30d: Math.max(current.views_30d, incoming.views_30d),
     views_90d: Math.max(current.views_90d, incoming.views_90d),
-    views_365d: Math.max(current.views_365d, incoming.views_365d),
   };
 }
