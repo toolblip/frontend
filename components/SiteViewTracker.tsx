@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { SITE_VIEWS_EVENT, parseSiteViews, shouldTrackSiteView } from "@/lib/site-views";
+import { SITE_VIEWS_EVENT, parseSiteViewCounts, shouldTrackSiteView } from "@/lib/site-views";
 
 export default function SiteViewTracker() {
   const pathname = usePathname();
@@ -20,9 +20,9 @@ export default function SiteViewTracker() {
     })
       .then(async (res) => (res.ok ? res.json() : null))
       .then((payload) => {
-        const views = parseSiteViews(payload);
-        if (views !== null) {
-          window.dispatchEvent(new CustomEvent(SITE_VIEWS_EVENT, { detail: { views } }));
+        const stats = parseSiteViewCounts(payload);
+        if (stats) {
+          window.dispatchEvent(new CustomEvent(SITE_VIEWS_EVENT, { detail: stats }));
         }
       })
       .catch(() => {

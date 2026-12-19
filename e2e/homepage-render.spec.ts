@@ -2,27 +2,42 @@ import { expect, test } from '@playwright/test';
 import { MOCK_URL, resetMockBackend } from './fixtures/users';
 import { waitForToolHandler } from './tools/react-readiness';
 
-test('homepage hero shows a spinning site-wide total views badge that updates on every page', async ({ page, request }) => {
+test('homepage hero spins and scrolls site views through 30 days, 90 days, 365 days, and lifetime', async ({ page, request }) => {
+  test.setTimeout(60_000);
   await resetMockBackend(request);
   await page.goto('/');
 
   const badge = page.getByTestId('site-views-badge');
   await expect(badge).toBeVisible();
-  await expect(badge).toHaveAttribute('aria-label', 'Total site views 4,322');
-  await expect(page.getByTestId('site-views-count')).toHaveText('4,322');
+  await expect(badge).toHaveAttribute(
+    'aria-label',
+    'Site views: 30 days 1,001, 90 days 2,001, 365 days 3,001, Lifetime 4,322',
+    { timeout: 15000 },
+  );
+  await expect(page.getByTestId('site-views-count-views_30d')).toHaveText('1,001');
   const animationName = await badge
     .locator('.tb-home-site-views-orbit svg')
     .evaluate((el) => getComputedStyle(el).animationName);
   expect(animationName).toBe('tb-site-views-spin');
 
+  await expect(badge).toHaveAttribute('data-window', 'views_30d', { timeout: 15000 });
+  await expect(badge).toHaveAttribute('data-window', 'views_90d', { timeout: 5000 });
+  await expect(badge).toHaveAttribute('data-window', 'views_365d', { timeout: 5000 });
+  await expect(badge).toHaveAttribute('data-window', 'views', { timeout: 5000 });
+
   await page.goto('/tools/json-formatter');
+  await expect.poll(async () => {
+    const res = await request.get(`${MOCK_URL}/api/site/views`);
+    return (await res.json()).data.views_30d;
+  }).toBe(1002);
   await expect.poll(async () => {
     const res = await request.get(`${MOCK_URL}/api/site/views`);
     return (await res.json()).data.views;
   }).toBe(4323);
 
   await page.goto('/');
-  await expect(page.getByTestId('site-views-count')).toHaveText('4,324');
+  await expect(page.getByTestId('site-views-count-views_30d')).toHaveText('1,003', { timeout: 15000 });
+  await expect(badge).toHaveAttribute('aria-label', /Lifetime 4,324/, { timeout: 15000 });
 });
 
 test('mobile HTML retains the demo preview and useful homepage content', async ({ browser, baseURL, request }) => {
