@@ -107,7 +107,7 @@ function DirectoryBadges() {
         <DirectoryBadgeImage src="https://liftoapp.com/badges/featured-dark.svg" alt="Featured on Lifto" width="200" height="54" fallback="Lifto" />
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://versily.com/products/toolblip?utm_source=versily&utm_medium=badge&utm_campaign=featured" target="_blank" rel="noopener">
-        <DirectoryBadgeImage src="https://amujqvxlqnrslaqiozkw.supabase.co/functions/v1/badge-svg?theme=dark&width=205&height=44&id=920b0a0f-2b65-46f6-b776-cc1b61026022" alt="Featured on Versily - Toolblip" width="205" height="44" style={{ height: 'auto', aspectRatio: '205/44' }} decoding="async" fallback="Versily" />
+        <span className="tb-v2-directory-text">Featured on Versily</span>
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://www.techtrendin.com/products/toolblip" target="_blank">
         <DirectoryBadgeImage src="https://www.techtrendin.com/badges/featured-light.png" alt="Featured on TechTrendin'" style={{ width: 'auto', height: 52 }} fallback="TechTrendin'" />
@@ -694,9 +694,6 @@ function DirectoryBadges() {
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://alphashot.com/" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://alphashot.com/badge/toolblip.svg" alt="Featured on AlphaShot" height="54" fallback="Featured on AlphaShot" />
-      </DirectoryBadgeLink>
-      <DirectoryBadgeLink href="https://spacerrapps.com/" target="_blank" rel="noopener">
-        <DirectoryBadgeImage src="https://spacerrapps.com/badge/toolblip.svg?v=3&theme=dark" alt="Featured on SpacerrApps" height="54" fallback="Featured on SpacerrApps" />
       </DirectoryBadgeLink>
       <DirectoryBadgeLink href="https://appstackbuilder.com/" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://appstackbuilder.com/badge-light.svg" alt="Featured on App Stack Builder" height="54" fallback="Featured on App Stack Builder" />
