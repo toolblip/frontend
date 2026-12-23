@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '@/components/ThemeProvider';
 
 const PUBLISHER_SRC = 'https://news.google.com/swg/js/v1/publisher.js';
-const FALLBACK_HREF = 'https://www.google.com/preferences/source?q=toolblip.com';
+const FALLBACK_HREF = 'https://www.google.com/preferences/favorites?q=toolblip.com';
 
 function resolveIsDark(theme: 'light' | 'dark' | 'system'): boolean {
   if (typeof document !== 'undefined') {
@@ -110,7 +110,7 @@ export default function PreferredSourceButton() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Add to Preferred Sources
+          Add to favorites
         </a>
       ) : null}
     </div>

@@ -225,7 +225,7 @@ test('text remains available before hydration or with JavaScript disabled', asyn
   const page = await context.newPage();
   await page.goto('/');
   const brand = page.locator('.tb-v2-footer-brand');
-  await expect(brand.locator('a[href="https://www.google.com/preferences/source?q=toolblip.com"]')).toHaveCount(1);
+  await expect(brand.locator('a[href="https://www.google.com/preferences/favorites?q=toolblip.com"]')).toHaveCount(1);
   const strip = brand.locator('.tb-v2-footer-badge');
   await strip.scrollIntoViewIfNeeded();
   await strip.focus();
