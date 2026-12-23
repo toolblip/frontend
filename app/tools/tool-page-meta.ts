@@ -86,6 +86,8 @@ const SEO_TITLE_OVERRIDES: Record<string, string> = {
   'remove-duplicate-lines': 'Remove Duplicate Lines Online - Free Line Deduper',
   // Keyword batch 3 (Google autocomplete, 2026-11-30).
   'readability-score': 'Readability Score Calculator - Flesch-Kincaid & SMOG',
+  // Keyword batch 4 (Google autocomplete + Ahrefs free Keyword Generator, 2026-12-23).
+  'erase-color': 'Remove Color from Image - Free Erase to Transparent',
 };
 
 function documentTitle(tool: Tool): string {
