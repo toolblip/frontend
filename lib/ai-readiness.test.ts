@@ -249,6 +249,7 @@ describe('tool meta descriptions', () => {
       { slug: 'color-palette-generator', titlePart: 'Color Palette Generator' },
       { slug: 'remove-duplicate-lines', titlePart: 'Remove Duplicate Lines Online' },
       { slug: 'readability-score', titlePart: 'Readability Score Calculator' },
+      { slug: 'erase-color', titlePart: 'Remove Color from Image' },
     ];
     for (const { slug, titlePart } of cases) {
       const metadata = buildToolMetadata(getToolBySlug(slug)!);
