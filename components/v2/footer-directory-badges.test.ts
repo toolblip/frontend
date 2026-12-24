@@ -26,4 +26,9 @@ describe('footer directory badges', () => {
       expect(links, host).toHaveLength(1);
     }
   });
+
+  it('server-renders the Hype Star badge as a plain nofollow img', () => {
+    const html = renderToStaticMarkup(createElement(Footer));
+    expect(html).toContain('<a class="hypestar-badge hypestar-badge--auto" data-hypestar-theme="auto" href="https://hypestar.org/?utm_source=supporter_badge&amp;utm_medium=referral&amp;utm_campaign=hype_star_badge" target="_blank" rel="noopener nofollow"><img class="hypestar-badge__image" src="https://hypestar.org/badges/support-hype-star-auto-v2.svg" alt="Verified" width="140" height="24" loading="lazy" decoding="async"/></a>');
+  });
 });
