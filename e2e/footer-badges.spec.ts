@@ -7,6 +7,7 @@ const saasGrowHref = 'https://saasgrow.app/saas/toolblip/badge';
 const huzzlerHref = 'https://huzzler.so/products/UI7339a8da/toolblip?utm_source=huzzler_product_website&utm_medium=badge&utm_campaign=free_listing';
 const aiToolTrekHref = 'https://aitooltrek.com';
 const shipOrSleepHref = 'https://shiporsleep.com/';
+const hypeStarSrc = 'https://hypestar.org/badges/support-hype-star-auto-v2.svg';
 
 for (const mobile of [false, true]) {
   test(`footer survives remote outages and exposes every listing on ${mobile ? 'mobile' : 'desktop'}`, async ({ browser, baseURL }, testInfo) => {
@@ -37,7 +38,7 @@ for (const mobile of [false, true]) {
     const before = await track.evaluate(el => getComputedStyle(el).transform);
     await expect.poll(() => track.evaluate(el => getComputedStyle(el).transform)).not.toBe(before);
     await expect(page.locator(`${group} a`)).toHaveCount(listings.length);
-    await expect(page.locator(`${group} img`)).toHaveCount(191);
+    await expect(page.locator(`${group} img`)).toHaveCount(192);
     const codeHypeLink = page.locator(`${group} a[href="${codeHypeHref}"]`);
     await expect(codeHypeLink).toHaveCount(1);
     const codeHypeImage = codeHypeLink.locator('img');
@@ -155,7 +156,12 @@ for (const mobile of [false, true]) {
         await expect(link).toHaveAttribute(attribute, value!);
       }
       const image = link.locator('img');
-      if (await image.count()) {
+      if (await image.count() && await image.getAttribute('src') === hypeStarSrc) {
+        await expect(image).toBeVisible();
+        await expect(image).toHaveCSS('width', '140px');
+        await expect(image).toHaveCSS('height', '24px');
+        await expect(image).toHaveAttribute('loading', 'lazy');
+      } else if (await image.count()) {
         // Hotlinked badges are blocked above: they must fall back to text, local ones must render.
         if ((await image.getAttribute('src'))!.startsWith('/')) await expect(image).toBeVisible();
         else await expect(image).toBeHidden();
@@ -194,14 +200,15 @@ test('missing and corrupt local badges and unreachable hotlinks show accessible 
   for (const link of await links.all()) {
     await link.scrollIntoViewIfNeeded();
     await expect(link).not.toHaveText('');
-    for (const image of await link.locator('img').all()) {
+    for (const image of await link.locator('img:not(.hypestar-badge__image)').all()) {
       await expect(image).toBeHidden();
       await expect(image).toHaveAttribute('aria-hidden', 'true');
     }
   }
-  await expect(links.nth(0)).toHaveAccessibleName('SaaSCity');
-  await expect(links.nth(16)).toHaveAccessibleName('LaunchVault');
-  await expect(links.nth(17)).toHaveAccessibleName('Listed on TopAITools4U');
+  await expect(links.nth(0)).toHaveAccessibleName('Verified');
+  await expect(links.nth(1)).toHaveAccessibleName('SaaSCity');
+  await expect(links.nth(17)).toHaveAccessibleName('LaunchVault');
+  await expect(links.nth(18)).toHaveAccessibleName('Listed on TopAITools4U');
   await expect(page.locator(`${group} a[href="https://turbo0.com/item/toolblip"]`)).toHaveAccessibleName('Featured on Turbo0');
   await expect(page.locator(`${group} a[href="https://dang.ai"]`)).toHaveAccessibleName('Featured on Dang.ai');
   await expect(page.locator(`${group} a[href="https://navfolders.com"]`)).toHaveAccessibleName('Featured on NavFolders');
@@ -232,7 +239,7 @@ test('text remains available before hydration or with JavaScript disabled', asyn
   for (const link of await page.locator(`${group} > a`).all()) {
     await link.scrollIntoViewIfNeeded();
     await expect(link).not.toHaveText('');
-    for (const image of await link.locator('img').all()) await expect(image).toBeHidden();
+    for (const image of await link.locator('img:not(.hypestar-badge__image)').all()) await expect(image).toBeHidden();
   }
   await context.close();
 });

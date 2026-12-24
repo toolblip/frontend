@@ -12,6 +12,10 @@ function DirectoryBadgeLink(props: React.ComponentPropsWithoutRef<'a'>) {
 function DirectoryBadges() {
   return (
     <div className="tb-v2-directory-group">
+      {/* Plain img on purpose: Hype Star checks for it in the server HTML, so no DirectoryBadgeImage. */}
+      <a className="hypestar-badge hypestar-badge--auto" data-hypestar-theme="auto" href="https://hypestar.org/?utm_source=supporter_badge&utm_medium=referral&utm_campaign=hype_star_badge" target="_blank" rel="noopener nofollow">
+        <img className="hypestar-badge__image" src="https://hypestar.org/badges/support-hype-star-auto-v2.svg" alt="Verified" width="140" height="24" loading="lazy" decoding="async" />
+      </a>
       <DirectoryBadgeLink href="https://saascity.io" target="_blank" rel="noopener">
         <DirectoryBadgeImage src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" width="150" height="54" fallback="SaaSCity" />
       </DirectoryBadgeLink>
