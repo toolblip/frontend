@@ -6,7 +6,8 @@ export const STORAGE_KEY = 'tb_signup_source';
 const SEEN_KEY = 'tb_signup_source_seen';
 
 const CONSENT_KEY = 'toolblip_cookie_consent';
-const INTERNAL_HOSTS = new Set(['toolblip.com', 'www.toolblip.com']);
+// Own pages, and the Google sign-in redirect back, are never where a visitor came from.
+const IGNORED_HOSTS = new Set(['toolblip.com', 'www.toolblip.com', 'accounts.google.com']);
 const MAX = 100;
 
 type SignupSource = Partial<Record<'utm_source' | 'utm_medium' | 'utm_campaign' | 'referrer_host' | 'landing_path', string>>;
@@ -14,33 +15,39 @@ type SignupSource = Partial<Record<'utm_source' | 'utm_medium' | 'utm_campaign' 
 function externalHost(referrer: string): string | null {
   try {
     const host = new URL(referrer).hostname;
-    return host && !INTERNAL_HOSTS.has(host) ? host : null;
+    return host && !IGNORED_HOSTS.has(host) ? host : null;
   } catch {
     return null;
   }
 }
 
-// shortcut: a visitor who browses to another page before accepting loses their landing source; fine for stage 0 counts.
+// The first page of this load, held in memory only: consent may come after the visitor has
+// moved to another page. Nothing is written to the device until they accept.
+const landings = new WeakMap<Storage, { search: string; pathname: string; referrer: string }>();
+
 export function captureSignupSource(
   loc: { search: string; pathname: string } = window.location,
   referrer: string = document.referrer,
   storage: Storage = window.localStorage,
 ): void {
   try {
+    const landing = landings.get(storage) ?? { search: loc.search, pathname: loc.pathname, referrer };
+    landings.set(storage, landing);
     if (storage.getItem(CONSENT_KEY) !== 'accepted' || storage.getItem(SEEN_KEY) !== null) return;
     storage.setItem(SEEN_KEY, '1');
+    // A sign-in link or callback says nothing about how the visitor first arrived.
+    if (landing.pathname.startsWith('/auth/')) return;
 
-    const params = new URLSearchParams(loc.search);
+    const params = new URLSearchParams(landing.search);
     const source: SignupSource = {};
     for (const key of ['utm_source', 'utm_medium', 'utm_campaign'] as const) {
       const value = params.get(key);
       if (value) source[key] = value.slice(0, MAX);
     }
-    const host = externalHost(referrer);
+    const host = externalHost(landing.referrer);
     if (host) source.referrer_host = host.slice(0, MAX);
-    if (Object.keys(source).length === 0) return;
-
-    source.landing_path = loc.pathname.slice(0, MAX);
+    // A landing path on its own means a direct visit.
+    source.landing_path = landing.pathname.slice(0, MAX);
     storage.setItem(STORAGE_KEY, JSON.stringify(source));
   } catch {
     // Storage blocked: attribution is optional.

@@ -48,12 +48,27 @@ describe('captureSignupSource', () => {
     expect(stored()).toEqual({ referrer_host: 'news.ycombinator.com', landing_path: '/' });
   });
 
-  it('ignores internal referrer without utm', () => {
+  it.each(['', 'https://toolblip.com/tools', 'https://www.toolblip.com/', 'https://accounts.google.com/'])(
+    'records a direct visit for referrer %j',
+    (referrer) => {
+      storage.setItem(CONSENT, 'accepted');
+      captureSignupSource({ search: '', pathname: '/tools' }, referrer, storage);
+      expect(stored()).toEqual({ landing_path: '/tools' });
+    },
+  );
+
+  it('records nothing for a visit that starts on a sign-in page', () => {
     storage.setItem(CONSENT, 'accepted');
-    captureSignupSource({ search: '', pathname: '/tools' }, 'https://toolblip.com/tools', storage);
-    captureSignupSource({ search: '', pathname: '/tools' }, 'https://www.toolblip.com/', storage);
-    captureSignupSource({ search: '', pathname: '/tools' }, '', storage);
+    captureSignupSource({ search: '?token=x', pathname: '/auth/magic' }, '', storage);
     expect(stored()).toBeNull();
+  });
+
+  it('keeps the first landing when consent comes on a later page', () => {
+    captureSignupSource({ search: '?utm_source=hn', pathname: '/tools/json-formatter' }, '', storage);
+    expect(storage.length).toBe(0);
+    storage.setItem(CONSENT, 'accepted');
+    captureSignupSource({ search: '', pathname: '/pricing' }, '', storage);
+    expect(stored()).toEqual({ utm_source: 'hn', landing_path: '/tools/json-formatter' });
   });
 
   it('keeps first touch', () => {
@@ -74,8 +89,8 @@ describe('first touch only', () => {
   it('ignores a later sign-in redirect when the first visit had no source', () => {
     storage.setItem(CONSENT, 'accepted');
     captureSignupSource({ search: '', pathname: '/' }, '', storage);
-    captureSignupSource({ search: '', pathname: '/dashboard' }, 'https://accounts.google.com/', storage);
-    expect(stored()).toBeNull();
+    captureSignupSource({ search: '', pathname: '/dashboard' }, 'https://mail.google.com/', storage);
+    expect(stored()).toEqual({ landing_path: '/' });
   });
 
   it('does not capture again after the source was sent', async () => {
