@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import Script from "next/script";
 import localFont from "next/font/local";
 import CookieBanner from "@/components/CookieBanner";
+import HeardFromPrompt from "@/components/HeardFromPrompt";
 import InstallAppPrompt from "@/components/v2/InstallAppPrompt";
 import StepUpDialog from "@/components/auth/StepUpDialog";
 import Analytics from "@/components/Analytics";
@@ -196,6 +197,7 @@ export default function RootLayout({
               </BrowserPolicyBoundary>
               <Analytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
               <CookieBanner />
+              <HeardFromPrompt />
               <InstallAppPrompt />
               <StepUpDialog />
             </AuthProvider>
