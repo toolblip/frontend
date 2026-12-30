@@ -35,6 +35,8 @@ export function captureSignupSource(
     landings.set(storage, landing);
     if (storage.getItem(CONSENT_KEY) !== 'accepted' || storage.getItem(SEEN_KEY) !== null) return;
     storage.setItem(SEEN_KEY, '1');
+    // A sign-in link or callback says nothing about how the visitor first arrived.
+    if (landing.pathname.startsWith('/auth/')) return;
 
     const params = new URLSearchParams(landing.search);
     const source: SignupSource = {};

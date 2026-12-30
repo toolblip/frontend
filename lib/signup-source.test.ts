@@ -57,6 +57,12 @@ describe('captureSignupSource', () => {
     },
   );
 
+  it('records nothing for a visit that starts on a sign-in page', () => {
+    storage.setItem(CONSENT, 'accepted');
+    captureSignupSource({ search: '?token=x', pathname: '/auth/magic' }, '', storage);
+    expect(stored()).toBeNull();
+  });
+
   it('keeps the first landing when consent comes on a later page', () => {
     captureSignupSource({ search: '?utm_source=hn', pathname: '/tools/json-formatter' }, '', storage);
     expect(storage.length).toBe(0);
