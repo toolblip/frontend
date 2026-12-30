@@ -88,6 +88,8 @@ const SEO_TITLE_OVERRIDES: Record<string, string> = {
   'readability-score': 'Readability Score Calculator - Flesch-Kincaid & SMOG',
   // Keyword batch 4 (Google autocomplete + Ahrefs free Keyword Generator, 2026-12-23).
   'erase-color': 'Remove Color from Image - Free Erase to Transparent',
+  // Keyword batch 5 (Google autocomplete + Ahrefs free Keyword Generator, 2026-12-30).
+  'json-yaml-converter': 'JSON to YAML Converter - Free, Converts Both Ways',
 };
 
 function documentTitle(tool: Tool): string {
